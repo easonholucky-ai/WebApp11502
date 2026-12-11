@@ -1,0 +1,61 @@
+@model IEnumerable<MyModelDBFirst.Models.tStudent>
+
+@{
+    ViewData["Title"] = "學生資料管理";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<p class="text-end">
+    <a asp-action="Create" class="btn btn-primary">新增學生資料</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+           @*  //2.3.3 修改Index View，將fStuId欄位顯示出來，並將畫面任意修改 *@
+            <th>
+                @Html.DisplayNameFor(model => model.fStuId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.fName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.fEmail)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.fScore)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                @*  //2.3.3 修改Index View，將fStuId欄位顯示出來，並將畫面任意修改 *@
+                <td>
+                    @Html.DisplayFor(model => item.fStuId)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.fName)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.fEmail)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.fScore)
+                </td>
+                <td>
+                   @*  //2.3.6 修改Index View中Edit、Delete、Details的超連結按鈕，讓它們的網址能夠帶入fStuId的值 *@
+                 @*    <a asp-action="Edit" asp-route-id="@item.fStuId">Edit</a> |
+                    <a asp-action="Details" asp-route-id="@item.fStuId">Details</a> |
+                    <a asp-action="Delete" asp-route-id="@item.fStuId">Delete</a> *@
+
+                    <a asp-action="Edit" asp-route-fstuid="@item.fStuId" class="btn btn-info">Edit</a> 
+                    <a asp-action="Details" asp-route-fstuid="@item.fStuId" class="btn btn-secondary">Details</a> 
+                    <a asp-action="Delete" asp-route-fstuid="@item.fStuId" class="btn btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,56 @@
+@model MyView.Models.NightMarket
+
+@* 
+//4.2.7  自行設計Edit View的內容並測試它的顯示情況，讓它能夠配合Index View呈現Master-Detail的功能(要有一個超連結能回到Index View)
+//       ※Edit View的內容要能夠顯示目前資料的內容，並且有一個表單可以讓使用者修改資料，表單裡的欄位要有前端驗證的功能
+//       ※Edit View預設不顯示PK欄位，若要顯示建議手動把NightMarketID欄位加回來，並且設定為readonly，讓使用者無法修改PK欄位的值
+//4.2.8  更改Index View裡的Edit的超連結按鈕，讓它能夠連到指定資料的Edit View(修改參數傳遞的部份) 
+*@
+
+@{
+    Layout = "_Layout"; //4.2.5  在Edit View裡指定Layout為後台的_Layout.cshtml，讓它使用後台的Layout
+
+    ViewData["Title"] = "編輯"+Model.NightMarketName+"資料";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<hr />
+<div class="row">
+    <div class="col-12">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+           @*  <input type="hidden" asp-for="NightMarketID" /> *@
+            <div class="mb-3">
+                <label asp-for="NightMarketID" class="control-label"></label>
+                <input asp-for="NightMarketID" class="form-control bg-secondary-subtle" readonly />
+                <span asp-validation-for="NightMarketID" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="NightMarketName" class="control-label"></label>
+                <input asp-for="NightMarketName" class="form-control" />
+                <span asp-validation-for="NightMarketName" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="NightMarketAddress" class="control-label"></label>
+                <input asp-for="NightMarketAddress" class="form-control" />
+                <span asp-validation-for="NightMarketAddress" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <input type="submit" value="更新" class="btn btn-success" />
+                <a asp-action="Index" class="btn btn-secondary">放棄</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@* <div>
+    <a asp-action="Index">回到夜市管理</a>
+</div> *@
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+
+    }
+}

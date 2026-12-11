@@ -1,0 +1,99 @@
+@model IEnumerable<MyView.Models.NightMarket>
+
+@{
+    //3.2.4 把/NightMarket/Index 及 /NightMarket/Create View裡的Layout指定為原本的_Layout.cshtml，讓它使用後台的Layout
+    Layout = "_Layout";
+
+
+    //Razor
+
+    ViewData["Title"] = "夜市資料管理";
+}
+
+@* 
+<style>
+    .jumbotron {
+        background-image: url('/images/nightMarket.png');
+        background-repeat: round;
+    }
+
+    .myBoxShadow {
+        box-shadow: 0 0 20px rgb(155, 155, 155) !important;
+    }
+
+    .textShadow {
+        text-shadow: 1px 1px 3px black;
+    }
+
+</style>
+
+
+<div class="container-fluid mb-4">
+    <div class="mt-4 p-5 bg-dark text-white rounded jumbotron myBoxShadow">
+
+        <h1 class="fw-bold textShadow">來去迺夜市</h1>
+        <p class="fw-bold fs-3 textShadow">夜市資料列表</p>
+        <hr>
+        <button class="btn btn-light btn-lg fw-bold">了解更多...</button>
+
+    </div>
+</div> *@
+@* <h1 class="p-2 shadow fw-bold text-center">夜市資料列表</h1> *@
+
+<p class="text-end">
+    @*  //1.4.1 在Index.cshtml裡測試超鏈結的Tag Helper *@
+    <a asp-action="Create" class="btn btn-primary">新增夜市資料</a>
+
+    @*    <a href="/NightMarket/Create" class="btn btn-primary">新增夜市資料</a> *@
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th> @Html.DisplayNameFor(model => model.NightMarketID)</th>@* //1.3.4 在Index.cshtml裡的加上NightMarketID欄位 *@
+            <th>
+                @Html.DisplayNameFor(model => model.NightMarketName)
+               @*  夜市名稱 *@
+            </th>
+            <th>
+                 @Html.DisplayNameFor(model => model.NightMarketAddress)
+                @* 夜市地址 *@
+            </th>
+            <th>照片</th>@*  //1.3.5 在Index.cshtml裡的加入顯示照片的欄位 *@
+            <th>查看地圖</th>@*  //1.4.4 加上「查看地圖」的按鈕，配合Google地圖呈現夜市的位置 *@
+            <th>資料管理</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(model => item.NightMarketID)@* //1.3.4 在Index.cshtml裡的加上NightMarketID欄位 *@
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.NightMarketName)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.NightMarketAddress)
+                </td>
+                <td>
+                    @*  //1.3.5 在Index.cshtml裡的加入顯示照片的欄位 *@
+                    <img src="~/images/@(item.NightMarketID).jpg" width="150" title="@item.NightMarketName" />
+                </td>
+                <td>
+                    @*  //1.4.4 加上「查看地圖」的按鈕，配合Google地圖呈現夜市的位置 *@
+                    <a href="https://www.google.com/maps/place/@item.NightMarketAddress" target="_blank" class="btn btn-success">查看地圖</a>
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.NightMarketID" class="btn btn-info">編輯</a>
+                    @*   <a href="/NightMarket/Edit/@item.NightMarketID">編輯</a> *@
+                    @* <a asp-action="Details" asp-route-id="@item.NightMarketID" class="btn btn-warning">詳細資料</a> *@
+                    <a asp-action="Delete" asp-route-id="@item.NightMarketID" class="btn btn-danger">刪除</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+
+@* select * from nightmarket where ID='A03' *@

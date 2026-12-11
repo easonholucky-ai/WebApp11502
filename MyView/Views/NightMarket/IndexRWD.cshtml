@@ -1,0 +1,22 @@
+﻿@* 把Action return的資料接起來 *@
+@model IEnumerable<MyView.Models.NightMarket>
+@{
+    ViewData["Title"] = "高雄台南各大夜市";
+}
+<div class="row">
+    @foreach (var item in Model)
+    {
+        <div class="col-xl-4 col-md-6">
+
+            @* <div class="card mb-4 shadow" onclick="location.href='/NightMarket/Details/@item.NightMarketID'"> *@
+            <div class="card mb-4 shadow" onclick="location.href='@Url.Action("Details",  new{id=item.NightMarketID})'">
+                <img src="~/images/@(item.NightMarketID).jpg" alt="@item.NightMarketName" title="@item.NightMarketName" />
+                <div class="card-body">
+                    <h2 class="fw-bold">@item.NightMarketName</h2>
+                    <p>@item.NightMarketAddress   <a href="https://www.google.com/maps/place/@item.NightMarketAddress" target="_blank" class="text-danger fs-3"><i class="bi bi-geo-alt-fill"></i></a></p>
+                </div>
+            </div>
+
+        </div>
+    }
+</div>

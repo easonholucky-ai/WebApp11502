@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="MyController/MyController.csproj" Id="5237b38b-7a04-4958-aebf-c378b2c688cd" />
+  <Project Path="MyModelDBFirst/MyModelDBFirst.csproj" Id="77911caf-f62d-432a-a776-1994e3175313" />
+  <Project Path="MyView/MyView.csproj" Id="8793dacc-9b5d-40b4-9ec1-0f6ae6a6681b" />
+  <Project Path="WebTest/WebTest.csproj" />
+</Solution>

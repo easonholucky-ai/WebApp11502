@@ -1,0 +1,54 @@
+@model MyView.Models.NightMarket
+
+@{
+    //3.2.4 把/NightMarket/Index 及 /NightMarket/Create View裡的Layout指定為原本的_Layout.cshtml，讓它使用後台的Layout
+    Layout = "_Layout";
+
+    ViewData["Title"] = "新增夜市資料";
+}
+
+<h1>新增資料</h1>
+
+<h4>夜市</h4>
+<hr />
+<div class="row">
+    <div class="col-12">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+           @*  //1.5.5 在Create.cshtml裡的加上NightMarketID欄位(Scaffold建立的View會排除掉主鍵欄位) *@
+            <div class="mb-3">
+                <label asp-for="NightMarketID" class="control-label"></label>
+                <input asp-for="NightMarketID" class="form-control" />
+                <span asp-validation-for="NightMarketID" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="NightMarketName" class="control-label"></label>
+                <input asp-for="NightMarketName" class="form-control" />
+                <span asp-validation-for="NightMarketName" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="NightMarketAddress" class="control-label"></label>
+                <input asp-for="NightMarketAddress" class="form-control" />
+                <span asp-validation-for="NightMarketAddress" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <input type="submit" value="新增" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">回到夜市列表</a>
+</div>
+
+
+@* //1.5.6 加入前端表單驗證的功能 *@
+@section Scripts {
+    @{
+         await Html.RenderPartialAsync("_ValidationScriptsPartial");
+
+    }
+
+}

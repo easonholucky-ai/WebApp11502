@@ -1,0 +1,26 @@
+@model MyView.Models.NightMarket
+
+@{
+    //Layout = "_Layout";
+    ViewData["Title"] = Model.NightMarketName;
+}
+
+<div class="card mb-3">
+    <div class="row g-0">
+        <div class="col-md-4">
+            <img src="~/images/@(Model.NightMarketID).jpg" class="img-fluid rounded-start" alt="@Model.NightMarketName">
+        </div>
+        <div class="col-md-8">
+            <div class="card-body">
+                <h1 class="card-title fw-bold">@Model.NightMarketName</h1>
+                <h3>@Model.NightMarketAddress</h3>
+                <h3><a href="https://www.google.com/maps/place/@Model.NightMarketAddress" target="_blank" class="btn btn-danger btn-lg"><i class="bi bi-geo-alt-fill"></i> 查看地圖</a></h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div>
+   
+    <a asp-action="IndexRWD">回夜市通</a>
+</div>

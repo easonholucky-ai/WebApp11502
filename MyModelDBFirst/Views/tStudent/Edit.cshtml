@@ -1,0 +1,53 @@
+@model MyModelDBFirst.Models.tStudent
+
+@{
+    ViewData["Title"] = "修改學生資料";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<hr />
+<div class="row">
+    <div class="col-12">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+          @*   <input type="hidden" asp-for="fStuId" /> *@
+            <div class="mb-4">
+                <label asp-for="fStuId" class="control-label"></label>
+                <input asp-for="fStuId" class="form-control disabled bg-danger-subtle" readonly />
+                <span asp-validation-for="fStuId" class="text-danger"></span>
+            </div>
+            <div class="mb-4">
+                <label asp-for="fName" class="control-label"></label>
+                <input asp-for="fName" class="form-control" />
+                <span asp-validation-for="fName" class="text-danger"></span>
+            </div>
+            @* //5.1.6 修改Create及Edit View，增加一個可以填科系的欄位 *@
+            <div class="mb-4">
+                <label asp-for="DeptID" class="control-label"></label>
+                <input asp-for="DeptID" class="form-control" />
+                <span asp-validation-for="DeptID" class="text-danger"></span>
+            </div>
+            <div class="mb-4">
+                <label asp-for="fEmail" class="control-label"></label>
+                <input asp-for="fEmail" class="form-control" />
+                <span asp-validation-for="fEmail" class="text-danger"></span>
+            </div>
+            <div class="mb-4">
+                <label asp-for="fScore" class="control-label"></label>
+                <input asp-for="fScore" class="form-control" />
+                <span asp-validation-for="fScore" class="text-danger"></span>
+            </div>
+            <div class="mb-4">
+                <input type="submit" value="更新" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">回到學生管理</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

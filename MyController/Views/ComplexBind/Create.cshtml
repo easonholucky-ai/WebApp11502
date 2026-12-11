@@ -1,0 +1,82 @@
+@model MyController.Models.Product
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>Product</h4>
+<hr />
+<div class="row">
+    <div class="col-lg-6">
+        <form asp-action="Create" enctype="multipart/form-data">
+      @*   <form action="/ComplexBind/Create" method="post"> *@
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+           @*  //2.4 在Create.cshtml裡的加上ProductID欄位(Scaffold建立的View會排除掉主鍵欄位) *@
+
+            <div class="mb-3">
+                <label asp-for="ProductID" class="control-label"></label>
+                <input asp-for="ProductID" class="form-control" />
+                <span asp-validation-for="ProductID" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="ProductName" class="control-label"></label>
+                <input asp-for="ProductName" class="form-control" />
+                <span asp-validation-for="ProductName" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="ProductPrice" class="control-label"></label>
+                <input asp-for="ProductPrice" class="form-control" />
+                <span asp-validation-for="ProductPrice" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Description" class="control-label"></label>
+                <textarea asp-for="Description" class="form-control"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label for="productPhoto" class="form-label">照片</label>
+                <input type="file" class="form-control" id="productPhoto" name="productPhoto" required>
+            </div>
+            <div class="mb-3">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+    <div class="col-lg-6">
+        <h4>照片預覽</h4>
+        <div id="photoPreview">
+        </div>
+    </div>
+</div>
+<hr />
+@* //3.4 在Create.cshtml裡加入一段程式碼來顯示ViewData["result"]的內容 *@
+<h2>@ViewData["result"]</h2>
+@Html.Raw(ViewData["photo"])
+
+@* 
+//2.5 加入前端表單驗證的功能
+ *@
+@section Scripts{
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        //照片預覽
+
+        let pPhoto = document.getElementById("productPhoto");
+
+        pPhoto.addEventListener('change', function () {
+            const file = this.files[0];
+            //console.log(file);
+            const pPreview = document.getElementById("photoPreview");
+
+            pPreview.innerHTML = `<img src="${URL.createObjectURL(file)}" class="img-fluid" />`;
+        });
+    </script>
+}

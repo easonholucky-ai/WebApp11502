@@ -1,0 +1,54 @@
+@model MyModelDBFirst.Models.tStudent
+
+@{
+    ViewData["Title"] = "新增學生資料";
+}
+
+<h1>@ViewData["Title"] </h1>
+<p>@ViewData["CurrentTime"]</p>
+<p>@DateTime.Now</p>
+<hr />
+<div class="row">
+    <div class="col-12">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+           @*  //3.3.4 在Create View中補上fStuId欄位 *@
+            <div class="mb-4">
+                <label asp-for="fStuId" class="control-label"></label>
+                <input asp-for="fStuId" class="form-control" />
+                <span asp-validation-for="fStuId" class="bg-danger text-white"></span>
+            </div>
+            <div class="mb-4">
+                <label asp-for="fName" class="control-label"></label>
+                <input asp-for="fName" class="form-control" />
+                <span asp-validation-for="fName" class="text-danger"></span>
+            </div>
+            @* //5.1.6 修改Create及Edit View，增加一個可以填科系的欄位 *@
+            <div class="mb-4">
+                <label asp-for="DeptID" class="control-label"></label>
+                <input asp-for="DeptID" class="form-control" />
+                <span asp-validation-for="DeptID" class="text-danger"></span>
+            </div>
+            <div class="mb-4">
+                <label asp-for="fEmail" class="control-label"></label>
+                <input asp-for="fEmail" class="form-control" />
+                <span asp-validation-for="fEmail" class="text-danger"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="fScore" class="control-label"></label>
+                <input asp-for="fScore" class="form-control" />
+                <span asp-validation-for="fScore" class="text-danger"></span>
+            </div>
+            <div class="mb-4">
+                <input type="submit" value="確定新增" class="btn btn-success" />
+                <a asp-action="Index" class="btn btn-secondary">回學生資料管理</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@* //3.3.7 在Create View中加上前端驗證功能 *@
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

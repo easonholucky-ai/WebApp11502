@@ -1,0 +1,51 @@
+@model MyModelDBFirst.Models.tStudent
+
+@{
+    ViewData["Title"] = "新增學生資料";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<hr />
+<div class="row">
+    <div class="col-12">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="mb-4">
+                <label asp-for="fStuId" class="control-label"></label>
+                <input asp-for="fStuId" class="form-control" />
+                <span asp-validation-for="fStuId" class="text-danger"></span>
+            </div>
+            <div class="mb-4">
+                <label asp-for="fName" class="control-label"></label>
+                <input asp-for="fName" class="form-control" />
+                <span asp-validation-for="fName" class="text-danger"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="fEmail" class="control-label"></label>
+                <input asp-for="fEmail" class="form-control" />
+                <span asp-validation-for="fEmail" class="text-danger"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="fScore" class="control-label"></label>
+                <input asp-for="fScore" class="form-control" />
+                <span asp-validation-for="fScore" class="text-danger"></span>
+            </div>
+            <div class="mb-4">
+                <input type="submit" value="確定新增" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-light">回到學生資料列表</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+
+@* //2.3.4 修改Create View，將fStuId欄位顯示出來，並加入前端驗證功能，畫面任意修改 *@
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

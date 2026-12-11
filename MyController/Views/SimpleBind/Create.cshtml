@@ -1,0 +1,97 @@
+﻿<h1>餐點新增 <small class="lead">@ViewData["today"] </small></h1>
+
+<hr />
+
+
+@*編號, 名稱, 價錢, 簡介, 照片 *@
+
+<div class="row">
+
+    <div class="col-lg-6">
+        <div class="card p-3 shadow">
+
+            <form novalidate class="needs-validation" enctype="multipart/form-data" action="/SimpleBind/Create" method="post">
+                <div class="mb-3">
+                    <label for="productNo" class="form-label">編號</label>
+                    <input type="text" class="form-control" value="@Guid.NewGuid()" readonly id="productNo" name="productNo">
+                </div>
+                <div class="mb-3">
+                    <label for="productName" class="form-label">名稱</label>
+                    <input type="text" class="form-control" id="productName" name="productName" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="productPrice" class="form-label">價錢</label>
+                    <input type="number" class="form-control" value="0" min="0" id="productPrice" name="productPrice" required>
+                </div>
+
+
+                <div class="mb-3">
+                    <label for="description" class="form-label">簡介</label>
+                    <textarea class="form-control" id="description" name="description" rows="3" required></textarea>
+                </div>
+                <div class="mb-3">
+                    <label for="productPhoto" class="form-label">照片</label>
+                    <input type="file" class="form-control" id="productPhoto" name="productPhoto" required>
+                </div>
+                <div class="mb-3 text-center">
+
+                    <input type="reset" class="btn btn-outline-dark" value="清除表單">
+                    <input type="submit" class="btn btn-primary" value="確定新增">
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <h4>照片預覽</h4>
+        <div id="photoPreview">
+            
+        </div>
+    </div>
+</div>
+<div>
+    <h1>@ViewData["result"]</h1>
+
+    @Html.Raw(ViewData["photo"])
+
+
+</div>
+
+
+@section Scripts {
+    <script>
+        // Example starter JavaScript for disabling form submissions if there are invalid fields
+        (() => {
+            'use strict'
+
+            // Fetch all the forms we want to apply custom Bootstrap validation styles to
+            const forms = document.querySelectorAll('.needs-validation')
+
+            // Loop over them and prevent submission
+            Array.from(forms).forEach(form => {
+                form.addEventListener('submit', event => {
+                    if (!form.checkValidity()) {
+                        event.preventDefault()
+                        event.stopPropagation()
+                    }
+
+                    form.classList.add('was-validated')
+                }, false)
+            })
+        })()
+
+        //照片預覽
+
+        let pPhoto = document.getElementById("productPhoto");
+
+        pPhoto.addEventListener('change', function () {
+            const file = this.files[0];
+            //console.log(file);
+            const pPreview= document.getElementById("photoPreview");
+
+            pPreview.innerHTML = `<img src="${URL.createObjectURL(file)}" class="img-fluid" />`;
+        });
+
+    </script>
+}
